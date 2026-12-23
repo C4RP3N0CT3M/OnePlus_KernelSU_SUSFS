@@ -17,7 +17,7 @@ on:
           - Release
         default: Actions
       op_model:
-        description: '选择要构建的内核范围'
+        description: '选择要构建的内核范围（device_model 选了具体机型时忽略）'
         required: true
         type: choice
         options:
@@ -30,6 +30,171 @@ on:
           - android13-5.15
           - android12-5.10
         default: A15+16
+      device_model:
+        description: '精确选择单个机型配置（ALL=按上方范围全建）'
+        required: false
+        type: choice
+        options:
+          - "ALL"
+          - "OP-ACE-2-5.10.236|A16"
+          - "OP-ACE-2-PRO-5.15.180|A16"
+          - "OP-ACE-2V-5.10.236|A16"
+          - "OP-ACE-3-5.15.167|A16"
+          - "OP-ACE-3-5.15.180|A16"
+          - "OP-ACE-3-PRO-6.1.118|A16"
+          - "OP-ACE-3-PRO-6.1.141|A16"
+          - "OP-ACE-3V-6.1.118|A16"
+          - "OP-ACE-3V-6.1.141|A16"
+          - "OP-ACE-5-6.1.118|A16"
+          - "OP-ACE-5-6.1.141|A16"
+          - "OP-ACE-5-PRO-6.6.118|A16"
+          - "OP-ACE-5-PRO-6.6.89|A16"
+          - "OP-ACE-5-RACE-6.1.134|A16"
+          - "OP-ACE-5-RACE-6.1.157|A16"
+          - "OP-ACE-5-ULTRA-6.6.118|A16"
+          - "OP-ACE-5-ULTRA-6.6.89|A16"
+          - "OP-ACE-6-6.6.118|A16"
+          - "OP-ACE-6-6.6.89|A16"
+          - "OP-ACE-6-ULTRA-6.12.58|A16"
+          - "OP-ACE-6T-6.12.38|A16"
+          - "OP-N6-5.15.180|A16"
+          - "OP-N6-5.15.197|A16"
+          - "OP-N6X-5.15.197|A16"
+          - "OP-NORD-3-5.10.236|A16"
+          - "OP-NORD-4-6.1.118|A16"
+          - "OP-NORD-4-6.1.141|A16"
+          - "OP-NORD-4-6.1.157|A16"
+          - "OP-NORD-4-CE-5.15.180|A16"
+          - "OP-NORD-5-6.1.118|A16"
+          - "OP-NORD-5-6.1.141|A16"
+          - "OP-NORD-5-6.1.157|A16"
+          - "OP-NORD-6-6.6.89|A16"
+          - "OP-NORD-CE-5-6.1.134|A16"
+          - "OP-NORD-CE-5-6.1.157|A16"
+          - "OP-NORD-CE4-LITE-6.1.118|A16"
+          - "OP-NORD-CE4-LITE-6.1.141|A16"
+          - "OP-NORD-CE6-6.1.141|A16"
+          - "OP-NORD-CE6-LITE-6.1.134|A16"
+          - "OP-OPEN-5.15.167|A16"
+          - "OP-OPEN-5.15.180|A16"
+          - "OP-PAD-2-MT6991-6.6.89|A16"
+          - "OP-PAD-2-PRO-6.6.118|A16"
+          - "OP-PAD-2-PRO-6.6.89|A16"
+          - "OP-PAD-2-SM8650-6.1.118|A16"
+          - "OP-PAD-2-SM8650-6.1.141|A16"
+          - "OP-PAD-3-MT6897-6.1.134|A16"
+          - "OP-PAD-3-PRO-6.12.58|A16"
+          - "OP-PAD-3-SM8750-6.6.118|A16"
+          - "OP-PAD-3-SM8750-6.6.89|A16"
+          - "OP-PAD-4-6.12.58|A16"
+          - "OP-PAD-GO-2-6.1.134|A16"
+          - "OP-PAD-LITE-6.12.23|A16"
+          - "OP-PAD-MT6983-5.10.236|A16"
+          - "OP-PAD-PRO-6.1.118|A16"
+          - "OP-TURBO-6-6.6.89|A16"
+          - "OP-TURBO-6V-6.1.118|A16"
+          - "OP-TURBO-6V-6.1.141|A16"
+          - "OP-TURBO-6X-6.1.134|A16"
+          - "OP-TURBO-6X-6.1.157|A16"
+          - "OP10pro-5.10.236|A16"
+          - "OP11-5.15.167|A16"
+          - "OP11-5.15.180|A16"
+          - "OP11-5.15.197|A16"
+          - "OP11r-5.10.236|A16"
+          - "OP12-6.1.118|A16"
+          - "OP12-6.1.141|A16"
+          - "OP12r-5.15.167|A16"
+          - "OP12r-5.15.180|A16"
+          - "OP12r-5.15.197|A16"
+          - "OP13-6.6.118|A16"
+          - "OP13-6.6.89|A16"
+          - "OP13S-6.6.118|A16"
+          - "OP13S-6.6.89|A16"
+          - "OP13T-6.6.118|A16"
+          - "OP13T-6.6.89|A16"
+          - "OP13r-6.1.118|A16"
+          - "OP13r-6.1.141|A16"
+          - "OP13r-6.1.157|A16"
+          - "OP15-6.12.23|A16"
+          - "OP15-6.12.58|A16"
+          - "OP15T-6.12.38|A16"
+          - "OP15r-6.12.38|A16"
+          - "OP-ACE-2-5.10.209|A15"
+          - "OP-ACE-2-5.10.226|A15"
+          - "OP-ACE-2-PRO-5.15.149|A15"
+          - "OP-ACE-2-PRO-5.15.167|A15"
+          - "OP-ACE-2V-5.10.209|A15"
+          - "OP-ACE-2V-5.10.226|A15"
+          - "OP-ACE-3-5.15.149|A15"
+          - "OP-ACE-3-5.15.167|A15"
+          - "OP-ACE-3-PRO-6.1.118|A15"
+          - "OP-ACE-3-PRO-6.1.75|A15"
+          - "OP-ACE-3V-6.1.118|A15"
+          - "OP-ACE-3V-6.1.75|A15"
+          - "OP-ACE-5-6.1.118|A15"
+          - "OP-ACE-5-6.1.75|A15"
+          - "OP-ACE-5-PRO-6.6.30|A15"
+          - "OP-ACE-5-PRO-6.6.66|A15"
+          - "OP-ACE-5-RACE-6.1.115|A15"
+          - "OP-ACE-5-ULTRA-6.6.50|A15"
+          - "OP-ACE-5-ULTRA-6.6.89|A15"
+          - "OP-ACE-5.10.209|A15"
+          - "OP-ACE-5.10.226|A15"
+          - "OP-ACE-5.10.236|A15"
+          - "OP-ACE-PRO-5.10.226|A15"
+          - "OP-ACE-RACE-5.10.209|A15"
+          - "OP-ACE-RACE-5.10.226|A15"
+          - "OP-ACE-RACE-5.10.236|A15"
+          - "OP-NORD-3-5.10.209|A15"
+          - "OP-NORD-3-5.10.226|A15"
+          - "OP-NORD-4-6.1.118|A15"
+          - "OP-NORD-4-6.1.75|A15"
+          - "OP-NORD-4-CE-5.15.149|A15"
+          - "OP-NORD-4-CE-5.15.167|A15"
+          - "OP-NORD-4-CE-5.15.180|A15"
+          - "OP-NORD-5-6.1.118|A15"
+          - "OP-NORD-CE-5-6.1.115|A15"
+          - "OP-NORD-CE4-LITE-6.1.75|A15"
+          - "OP-NORD-N30-SE-6.6.30|A15"
+          - "OP-OPEN-5.15.149|A15"
+          - "OP-OPEN-5.15.167|A15"
+          - "OP-PAD-2-PRO-6.6.30|A15"
+          - "OP-PAD-2-PRO-6.6.57|A15"
+          - "OP-PAD-2-SM8650-6.1.118|A15"
+          - "OP-PAD-2-SM8650-6.1.75|A15"
+          - "OP-PAD-3-MT6897-6.1.128|A15"
+          - "OP-PAD-3-MT6897-6.1.75|A15"
+          - "OP-PAD-3-SM8750-6.6.30|A15"
+          - "OP-PAD-3-SM8750-6.6.57|A15"
+          - "OP-PAD-LITE-5.10.226|A15"
+          - "OP-PAD-MT6983-5.10.209|A15"
+          - "OP-PAD-MT6983-5.10.226|A15"
+          - "OP-PAD-PRO-6.1.118|A15"
+          - "OP-PAD-PRO-6.1.75|A15"
+          - "OP10pro-5.10.209|A15"
+          - "OP10pro-5.10.226|A15"
+          - "OP10r-5.10.209|A15"
+          - "OP10t-5.10.209|A15"
+          - "OP10t-5.10.226|A15"
+          - "OP10t-5.10.236|A15"
+          - "OP11-5.15.149|A15"
+          - "OP11-5.15.167|A15"
+          - "OP11r-5.10.209|A15"
+          - "OP11r-5.10.226|A15"
+          - "OP12-6.1.118|A15"
+          - "OP12-6.1.75|A15"
+          - "OP12r-5.15.149|A15"
+          - "OP12r-5.15.167|A15"
+          - "OP13-6.6.30|A15"
+          - "OP13-CPH-6.6.56|A15"
+          - "OP13-CPH-6.6.89|A15"
+          - "OP13-PJZ-6.6.66|A15"
+          - "OP13S-6.6.56|A15"
+          - "OP13T-6.6.56|A15"
+          - "OP13T-6.6.66|A15"
+          - "OP13r-6.1.118|A15"
+          - "OP13r-6.1.75|A15"
+        default: ALL
       ksu_variant:
         description: 'KernelSU 变体'
         required: true
@@ -132,6 +297,8 @@ jobs:
       - name: 🔍 Generate build matrix
         id: set-matrix
         shell: bash
+        env:
+          DEVICE_MODEL: ${{ github.event.inputs.device_model }}
         run: |
           set -euo pipefail
           echo "::group::Matrix generation"
@@ -200,7 +367,16 @@ jobs:
               ;;
           esac
           
-          filtered=$(jq -c "$jq_filter" matrix.json)
+          device_model="${DEVICE_MODEL:-}"
+          if [ -n "$device_model" ] && [ "$device_model" != "ALL" ]; then
+            # 精确选择：model + os_version 唯一确定一个 config，忽略 op_model 范围
+            IFS='|' read -r sel_model sel_os <<< "$device_model"
+            filtered=$(jq -c --arg m "$sel_model" --arg ov "$sel_os" \
+              'map(select(.model == $m and .os_version == $ov))' matrix.json)
+            echo "ℹ️  Exact device selected: $sel_model ($sel_os) — op_model 范围已忽略"
+          else
+            filtered=$(jq -c "$jq_filter" matrix.json)
+          fi
           count=$(jq 'length' <<<"$filtered")
           
           filtered=$(echo "$filtered" | jq '
